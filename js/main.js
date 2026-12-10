@@ -1,5 +1,6 @@
-// main.js — só o essencial. Sem Lenis/GSAP.
-// O capítulo do lookbook é CSS puro (sticky). Este arquivo não esconde conteúdo.
+// main.js — hidratação dos seeds, WhatsApp e sistema de movimento progressivo.
+// Base sem JS: conteúdo 100% visível. Com CSS scroll-timeline quando suportado
+// e fallback via IntersectionObserver + requestAnimationFrame.
 
 (function () {
   /* ---------- dados da loja ---------- */
@@ -7,6 +8,16 @@
   // O WhatsApp fica em LOJA_WHATSAPP; troque lá pelo número real da loja.
   var demo = typeof window.LOJA_DEMO !== 'undefined' ? window.LOJA_DEMO : null;
   var whatsapp = typeof window.LOJA_WHATSAPP !== 'undefined' ? window.LOJA_WHATSAPP : '';
+  var consultaMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var suportaScrollTimeline =
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline', 'scroll()') &&
+    CSS.supports('animation-timeline', 'view()');
+
+  function limitar(valor, min, max) {
+    return Math.min(max, Math.max(min, valor));
+  }
 
   function valorPorCaminho(obj, caminho) {
     return caminho.split('.').reduce(function (atual, chave) {
@@ -54,6 +65,17 @@
           encodeURIComponent(demo.enderecoCompleto || demo.endereco);
       }
     });
+
+    // Sincroniza nomes das cenas no indicador do lookbook a partir dos seeds.
+    if (demo.cenas && demo.cenas.length) {
+      document.querySelectorAll('[data-cena-link]').forEach(function (link) {
+        var idx = Number(link.getAttribute('data-cena-link'));
+        if (demo.cenas[idx] && demo.cenas[idx].titulo) {
+          var rotulo = link.querySelector('span:last-child');
+          if (rotulo) rotulo.textContent = demo.cenas[idx].titulo;
+        }
+      });
+    }
 
     // Chips de tamanho vêm da mesma fonte dos produtos.
     document.querySelectorAll('[data-chips]').forEach(function (grupo) {
@@ -132,6 +154,14 @@
     return select && select.value ? select.value : '';
   }
 
+  function sinalizarBotaoAtualizado(link) {
+    if (consultaMovimento.matches) return;
+    link.classList.remove('is-atualizado');
+    // Força reflow para reiniciar feedback sutil quando usuário troca de chip.
+    void link.offsetWidth;
+    link.classList.add('is-atualizado');
+  }
+
   function aplicarLinksWhatsApp() {
     document.querySelectorAll('[data-wa]').forEach(function (link) {
       var msg = link.getAttribute('data-msg') || 'Olá! Quero falar com a loja.';
@@ -145,26 +175,28 @@
       var selectId = link.getAttribute('data-tam');
       var select = selectId ? document.getElementById(selectId) : null;
 
-      function atualizar() {
+      function atualizar(foiInteracao) {
         link.href = montarLinkWhatsApp(mensagemPedido(peca, tamanhoEscolhido(link)));
+        if (foiInteracao) sinalizarBotaoAtualizado(link);
       }
 
-      atualizar();
-      if (select) select.addEventListener('change', atualizar);
+      atualizar(false);
+      if (select) {
+        select.addEventListener('change', function () { atualizar(true); });
+      }
       if (grupoNome) {
         document.querySelectorAll('input[name="' + grupoNome + '"]').forEach(function (input) {
-          input.addEventListener('change', atualizar);
+          input.addEventListener('change', function () { atualizar(true); });
         });
       }
     });
   }
 
-  /* ---------- reveal ao rolar: uma vez por elemento ---------- */
+  /* ---------- reveal ao rolar (IntersectionObserver) ---------- */
   function aplicarReveal() {
-    var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduzido.matches || typeof window.IntersectionObserver === 'undefined') return;
+    if (consultaMovimento.matches || typeof window.IntersectionObserver === 'undefined') return;
 
-    var elementos = document.querySelectorAll('[data-reveal]');
+    var elementos = document.querySelectorAll('[data-reveal], .cena, .cena__painel');
     if (!elementos.length) return;
 
     document.documentElement.classList.add('js-reveal');
@@ -176,19 +208,202 @@
           observador.unobserve(entrada.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-    elementos.forEach(function (el) { observador.observe(el); });
+    var alturaJanela = window.innerHeight || document.documentElement.clientHeight;
+    elementos.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < alturaJanela * 0.94 && rect.bottom > 0) {
+        el.classList.add('is-visible');
+      } else {
+        observador.observe(el);
+      }
+    });
+  }
+
+  /* ---------- scroll-spy, header, WhatsApp flutuante e fallback de scroll-timeline ---------- */
+  function iniciarSistemaDeScroll() {
+    var root = document.documentElement;
+    var header = document.querySelector('.site-header');
+    var hero = document.getElementById('hero');
+    var waFlutuante = document.querySelector('.wa-flutuante');
+    var produtoFoto = document.querySelector('.produto__foto');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+    var cenas = Array.prototype.slice.call(document.querySelectorAll('.cena'));
+    var cenaAtualEl = document.querySelector('[data-cena-atual]');
+    var cenaNomeEl = document.querySelector('[data-cena-nome]');
+    var cenaLinks = Array.prototype.slice.call(document.querySelectorAll('[data-cena-link]'));
+    var capituloEl = document.querySelector('.capitulo');
+
+    var secoesNav = navLinks.map(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      return sec ? { link: link, sec: sec } : null;
+    }).filter(Boolean).sort(function (a, b) {
+      return a.sec.offsetTop - b.sec.offsetTop;
+    });
+
+    var cenaTitulos = cenas.map(function (cena, idx) {
+      if (demo && demo.cenas && demo.cenas[idx] && demo.cenas[idx].titulo) {
+        return demo.cenas[idx].titulo;
+      }
+      var h3 = cena.querySelector('h3');
+      return h3 ? h3.textContent.trim() : 'Cena ' + (idx + 1);
+    });
+
+    var ultimoCenaIdx = -1;
+    var agendado = false;
+
+    function atualizarEstadoScroll() {
+      agendado = false;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      var reduzido = consultaMovimento.matches;
+
+      // 1. Header encolhe e ganha fundo translúcido ao rolar
+      if (header) {
+        header.classList.toggle('is-scrolled', scrollY > 24);
+      }
+
+      // 2. Botão flutuante WhatsApp aparece depois do hero
+      if (waFlutuante) {
+        var mostrarWa = hero
+          ? hero.getBoundingClientRect().bottom < Math.max(120, vh * 0.32)
+          : scrollY > 360;
+        waFlutuante.classList.toggle('is-visible', mostrarWa);
+      }
+
+      // 3. Menu com seção ativa destacada conforme o scroll
+      if (secoesNav.length) {
+        var headerH = header ? header.offsetHeight : 80;
+        var linhaAtivacao = headerH + vh * 0.34;
+        var ativo = null;
+
+        for (var i = 0; i < secoesNav.length; i += 1) {
+          var rect = secoesNav[i].sec.getBoundingClientRect();
+          if (rect.top <= linhaAtivacao) ativo = secoesNav[i];
+        }
+
+        // Limpa destaque se ainda estiver no topo do hero antes da primeira seção relevante
+        if (ativo && ativo.sec.getBoundingClientRect().bottom < headerH) {
+          ativo = null;
+        }
+
+        secoesNav.forEach(function (item) {
+          var ehAtivo = ativo && item.link === ativo.link;
+          item.link.classList.toggle('is-active', Boolean(ehAtivo));
+          if (ehAtivo) {
+            item.link.setAttribute('aria-current', 'location');
+          } else {
+            item.link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      // 4. Contador 01 / 02 / 03 do lookbook acompanhando o scroll
+      if (cenas.length && capituloEl) {
+        var cenaIdx = 0;
+        var gatilho = vh * 0.45;
+        for (var c = 0; c < cenas.length; c += 1) {
+          if (cenas[c].getBoundingClientRect().top <= gatilho) {
+            cenaIdx = c;
+          }
+        }
+
+        if (cenaIdx !== ultimoCenaIdx) {
+          ultimoCenaIdx = cenaIdx;
+          if (cenaAtualEl) cenaAtualEl.textContent = '0' + (cenaIdx + 1);
+          if (cenaNomeEl && cenaTitulos[cenaIdx]) cenaNomeEl.textContent = cenaTitulos[cenaIdx];
+          cenaLinks.forEach(function (cl) {
+            var idxLink = Number(cl.getAttribute('data-cena-link'));
+            if (idxLink === cenaIdx) {
+              cl.setAttribute('aria-current', 'step');
+            } else {
+              cl.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        var capRect = capituloEl.getBoundingClientRect();
+        var capTotal = Math.max(1, capRect.height - vh);
+        var capP = limitar(-capRect.top / capTotal, 0, 1);
+        root.style.setProperty('--capitulo-p', (0.12 + capP * 0.88).toFixed(3));
+      }
+
+      // 5. Fallback em JS quando CSS scroll-timeline não é suportado
+      if (!suportaScrollTimeline && !reduzido) {
+        root.style.setProperty('--scroll-p', limitar(scrollY / maxScroll, 0, 1).toFixed(4));
+
+        if (hero) {
+          var heroRect = hero.getBoundingClientRect();
+          var heroP = limitar(-heroRect.top / Math.max(1, heroRect.height), 0, 1);
+          root.style.setProperty('--hero-p', heroP.toFixed(4));
+        }
+
+        cenas.forEach(function (cena) {
+          var r = cena.getBoundingClientRect();
+          var distancia = vh + r.height;
+          var p = limitar((vh - r.top) / Math.max(1, distancia), 0, 1);
+          cena.style.setProperty('--scene-p', p.toFixed(4));
+        });
+
+        if (produtoFoto) {
+          var pr = produtoFoto.getBoundingClientRect();
+          var centro = pr.top + pr.height / 2;
+          var norm = limitar((vh / 2 - centro) / (vh / 2 + pr.height / 2), -1, 1);
+          root.style.setProperty('--produto-p', norm.toFixed(4));
+        }
+      }
+    }
+
+    function solicitarAtualizacao() {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(atualizarEstadoScroll);
+    }
+
+    window.addEventListener('scroll', solicitarAtualizacao, { passive: true });
+    window.addEventListener('resize', solicitarAtualizacao, { passive: true });
+    atualizarEstadoScroll();
+
+    // Scroll suave nos âncoras com foco acessível no destino
+    document.querySelectorAll('a[href^="#"]').forEach(function (ancora) {
+      var hash = ancora.getAttribute('href');
+      if (!hash || hash.length < 2) return;
+      ancora.addEventListener('click', function (evento) {
+        var destino = document.getElementById(hash.slice(1));
+        if (!destino) return;
+        evento.preventDefault();
+        destino.scrollIntoView({
+          behavior: consultaMovimento.matches ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, '', hash);
+        }
+        if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
+        try {
+          destino.focus({ preventScroll: true });
+        } catch (e) {
+          // Navegadores sem suporte a preventScroll ignoram o foco programático.
+        }
+      });
+    });
   }
 
   aplicarDadosDemo();
   aplicarLinksWhatsApp();
   aplicarReveal();
-
-  var consultaMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  iniciarSistemaDeScroll();
 
   function aplicarMovimento() {
     document.documentElement.classList.toggle('reduced-motion', consultaMovimento.matches);
+    if (consultaMovimento.matches) {
+      document.documentElement.classList.remove('js-reveal');
+    } else {
+      aplicarReveal();
+    }
   }
   aplicarMovimento();
 

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/base.css" />
 </head>
 <body>
+  <div class="scroll-progresso" aria-hidden="true"><span class="scroll-progresso__barra"></span></div>
   <a class="pular" href="#topo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -35,15 +36,17 @@
     <!-- 01 · HERO -->
     <section class="sec sec--hero" id="hero" aria-labelledby="hero-titulo">
       <div class="hero__midia">
-        <img
-          class="hero__img"
-          src="assets/hero.jpg"
-          alt="Modelo de camisa de linho bege e calça marrom em frente à loja, no fim da tarde."
-          width="1500"
-          height="1000"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <div class="hero__parallax">
+          <img
+            class="hero__img"
+            src="assets/hero.jpg"
+            alt="Modelo de camisa de linho bege e calça marrom em frente à loja, no fim da tarde."
+            width="1500"
+            height="1000"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
       </div>
 
       <div class="wrap hero__conteudo">
@@ -54,13 +57,20 @@
           Roupas masculinas · <span data-demo="bairroCidade">Manaíra, João Pessoa — PB</span>
         </p>
 
-        <h1 id="hero-titulo">Vestir bem,<br />sem <em>complicar.</em></h1>
+        <h1 id="hero-titulo"><span class="palavra-clip"><span class="palavra" style="--w:0">Vestir</span></span> <span class="palavra-clip"><span class="palavra" style="--w:1">bem,</span></span><br /><span class="palavra-clip"><span class="palavra" style="--w:2">sem</span></span> <em><span class="palavra-clip"><span class="palavra" style="--w:3">complicar.</span></span></em></h1>
 
         <p class="lede hero__lede" data-demo="posicionamento">Peças de linho e algodão para o dia a dia em João Pessoa: caimento leve, cor neutra e zero complicação.</p>
 
-        <div class="acoes hero__acoes">
-          <a class="btn" data-wa data-msg="Olá! Quero falar com a loja." href="https://wa.me/">Pedir no WhatsApp</a>
-          <a class="btn btn--claro" href="#colecao">Ver coleção</a>
+        <div class="hero__base">
+          <div class="acoes hero__acoes">
+            <a class="btn" data-wa data-msg="Olá! Quero falar com a loja." href="https://wa.me/">Pedir no WhatsApp</a>
+            <a class="btn btn--claro" href="#colecao">Ver coleção</a>
+          </div>
+
+          <a class="hero__scroll" href="#lookbook" aria-label="Rolar para o lookbook">
+            <span class="mono">Lookbook</span>
+            <span class="hero__scroll-trilha" aria-hidden="true"><span class="hero__scroll-linha"></span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -98,7 +108,25 @@
       </div>
 
       <div class="capitulo">
-        <article class="cena" aria-labelledby="cena-1-titulo">
+        <div class="capitulo__hud">
+          <div class="wrap capitulo__hud-wrap">
+            <aside class="capitulo__indicador" aria-label="Cenas do lookbook">
+              <div class="capitulo__contador">
+                <span class="capitulo__atual" data-cena-atual>01</span>
+                <span class="mono">/ 03</span>
+              </div>
+              <p class="mono capitulo__nome" data-cena-nome>Chegar</p>
+              <ol class="capitulo__passos">
+                <li><a href="#cena-1" data-cena-link="0" aria-current="step"><span class="mono">01</span><span>Chegar</span></a></li>
+                <li><a href="#cena-2" data-cena-link="1"><span class="mono">02</span><span>Provar</span></a></li>
+                <li><a href="#cena-3" data-cena-link="2"><span class="mono">03</span><span>Sair</span></a></li>
+              </ol>
+              <div class="capitulo__trilha"><span class="capitulo__progresso"></span></div>
+            </aside>
+          </div>
+        </div>
+
+        <article class="cena" id="cena-1" data-cena="0" aria-labelledby="cena-1-titulo">
           <div class="cena__palco">
             <div class="cena__midia">
               <figure class="foto foto--4x5 cena__foto">
@@ -138,7 +166,7 @@
           </div>
         </article>
 
-        <article class="cena" aria-labelledby="cena-2-titulo">
+        <article class="cena" id="cena-2" data-cena="1" aria-labelledby="cena-2-titulo">
           <div class="cena__palco">
             <div class="cena__midia">
               <figure class="foto foto--4x5 cena__foto">
@@ -178,7 +206,7 @@
           </div>
         </article>
 
-        <article class="cena" aria-labelledby="cena-3-titulo">
+        <article class="cena" id="cena-3" data-cena="2" aria-labelledby="cena-3-titulo">
           <div class="cena__palco">
             <div class="cena__midia">
               <figure class="foto foto--4x5 cena__foto">
@@ -222,8 +250,8 @@
 
     <!-- 03 · COLEÇÃO -->
     <section class="sec" id="colecao" aria-labelledby="colecao-titulo">
-      <div class="wrap" data-reveal>
-        <div class="sec-cabeca">
+      <div class="wrap">
+        <div class="sec-cabeca" data-reveal>
           <p class="rotulo">
             <span class="sec-num">03 —</span>
             <span class="mono">Coleção</span>
@@ -233,7 +261,7 @@
         </div>
 
         <ol class="colecao">
-          <li class="peca" id="peca-1">
+          <li class="peca" id="peca-1" data-reveal style="--stagger:0">
             <figure class="peca__midia">
               <img
                 src="assets/lookbook-3.jpg"
@@ -264,7 +292,7 @@
             </div>
           </li>
 
-          <li class="peca" id="peca-2">
+          <li class="peca" id="peca-2" data-reveal style="--stagger:1">
             <figure class="peca__midia">
               <img
                 src="assets/lookbook-1.jpg"
@@ -297,7 +325,7 @@
             </div>
           </li>
 
-          <li class="peca" id="peca-3">
+          <li class="peca" id="peca-3" data-reveal style="--stagger:2">
             <figure class="peca__midia">
               <img
                 src="assets/lookbook-2.jpg"
@@ -328,7 +356,7 @@
             </div>
           </li>
 
-          <li class="peca peca--destaque">
+          <li class="peca peca--destaque" data-reveal style="--stagger:3">
             <figure class="peca__midia">
               <img
                 src="assets/produto-1.jpg"
@@ -362,7 +390,7 @@
           </li>
         </ol>
 
-        <div class="colecao__rodape">
+        <div class="colecao__rodape" data-reveal>
           <p data-demo="pagamento">Pix, parcelamento em até 3x sem juros e boleto</p>
           <a class="btn" data-wa data-msg="Olá! Quero consultar a coleção." href="https://wa.me/">Consultar a coleção</a>
         </div>
@@ -381,29 +409,31 @@
           <p class="sec-apoio">A mesma camisa do lookbook, agora em detalhe.</p>
         </div>
 
-        <div class="produto__grade" data-reveal>
-          <figure class="foto foto--1x1 produto__foto">
+        <div class="produto__grade">
+          <figure class="foto foto--1x1 produto__foto" data-reveal>
             <div class="foto__quadro">
-              <img
-                src="assets/produto-1.jpg"
-                alt="Camisa de linho bege dobrada sobre fundo claro, com detalhe do colarinho e dos botões."
-                width="1200"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-              />
+              <div class="produto__parallax">
+                <img
+                  src="assets/produto-1.jpg"
+                  alt="Camisa de linho bege dobrada sobre fundo claro, com detalhe do colarinho e dos botões."
+                  width="1200"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <span class="foto__rotulo" aria-hidden="true">assets/produto-1.jpg</span>
             </div>
             <figcaption class="foto__legenda">Frente — vários ângulos + detalhe de tecido</figcaption>
           </figure>
 
-          <div class="produto__info">
+          <div class="produto__info" data-reveal>
             <p class="produto__preco" data-demo="produtos.3.preco">R$ 329,90</p>
             <p class="produto__formas" data-demo="pagamento">Pix, parcelamento em até 3x sem juros e boleto</p>
 
             <h3>Tabela de medidas (cm)</h3>
             <div class="tabela-wrap">
-            <table class="tabela">
+            <table class="tabela" data-reveal>
               <caption class="sr-only">Tabela de medidas da peça em destaque, em centímetros</caption>
               <thead>
                 <tr>
@@ -413,10 +443,10 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">P</th><td data-demo="medidas.0.peito">104</td><td data-demo="medidas.0.comprimento">68</td></tr>
-                <tr><th scope="row">M</th><td data-demo="medidas.1.peito">108</td><td data-demo="medidas.1.comprimento">70</td></tr>
-                <tr><th scope="row">G</th><td data-demo="medidas.2.peito">112</td><td data-demo="medidas.2.comprimento">72</td></tr>
-                <tr><th scope="row">GG</th><td data-demo="medidas.3.peito">116</td><td data-demo="medidas.3.comprimento">74</td></tr>
+                <tr style="--row:0"><th scope="row">P</th><td data-demo="medidas.0.peito">104</td><td data-demo="medidas.0.comprimento">68</td></tr>
+                <tr style="--row:1"><th scope="row">M</th><td data-demo="medidas.1.peito">108</td><td data-demo="medidas.1.comprimento">70</td></tr>
+                <tr style="--row:2"><th scope="row">G</th><td data-demo="medidas.2.peito">112</td><td data-demo="medidas.2.comprimento">72</td></tr>
+                <tr style="--row:3"><th scope="row">GG</th><td data-demo="medidas.3.peito">116</td><td data-demo="medidas.3.comprimento">74</td></tr>
               </tbody>
             </table>
             </div>
@@ -510,11 +540,18 @@
         </p>
         <h2 id="cartada-titulo">Quer uma loja dessa no seu Instagram?</h2>
         <p class="cartada__texto">A CARTADA monta a sua loja com link na bio, catálogo, pedido direto no WhatsApp e automação no Instagram.</p>
-        <a class="btn btn--lg" href="https://www.thecartada.com.br/#contato" target="_blank" rel="noopener">Quero uma loja dessa</a>
+        <a class="btn btn--lg btn--cartada" href="https://www.thecartada.com.br/#contato" target="_blank" rel="noopener">Quero uma loja dessa <span class="btn__seta" aria-hidden="true">→</span></a>
         <p class="cartada__nota">Você fala com a CARTADA e a gente adapta este template para a sua loja.</p>
       </div>
     </section>
   </main>
+
+  <a class="wa-flutuante" data-wa data-msg="Olá! Quero falar com a loja." href="https://wa.me/" aria-label="Pedir no WhatsApp">
+    <svg class="wa-flutuante__icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+    <span class="wa-flutuante__texto">WhatsApp</span>
+  </a>
 
   <footer class="site-footer">
     <div class="wrap site-footer__grade">
