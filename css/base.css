@@ -53,6 +53,7 @@ html {
 body {
   margin: 0;
   padding-top: var(--header-h);
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -778,6 +779,10 @@ p { max-width: 44rem; }
   border-right: 0;
   border-left: 0;
 }
+.cena__foto .foto__legenda {
+  padding-inline: clamp(1.1rem, 4vw, 3rem);
+  padding-bottom: 0.65rem;
+}
 
 .cena__vidro {
   position: absolute;
@@ -986,8 +991,10 @@ p { max-width: 44rem; }
   }
   .cena__foto .foto__legenda {
     position: absolute;
-    right: clamp(1rem, 4vw, 3rem);
-    bottom: clamp(1rem, 5vh, 3rem);
+    top: calc(var(--header-h) + 1.25rem);
+    right: auto;
+    bottom: auto;
+    left: clamp(1rem, 4vw, 3rem);
     z-index: 3;
     padding: 0.45rem 0.6rem;
     background: var(--glass);
@@ -1098,13 +1105,14 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: 0.85rem 0.8rem 1rem;
+  padding: 0.85rem 0.65rem 1rem;
 }
 .peca__linha {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
   min-width: 0;
+  min-height: 4.1rem;
 }
 .peca__corpo h3 {
   margin: 0;
@@ -1121,6 +1129,7 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 }
 .peca__desc {
   margin: 0.45rem 0 0;
+  min-height: 6.75rem;
   color: var(--ink-soft);
   font-size: 0.9rem;
   line-height: 1.45;
@@ -1144,6 +1153,28 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+}
+.peca .chips[data-chip-count="4"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.peca .chips[data-chip-count="6"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.peca .chips[data-chip-count="4"] .chip,
+.peca .chips[data-chip-count="6"] .chip {
+  width: 100%;
+  min-width: 0;
+}
+.peca .chips[data-chip-count="4"] .chip span,
+.peca .chips[data-chip-count="6"] .chip span {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.15rem;
+  font-size: 0.68rem;
 }
 .chip {
   position: relative;
@@ -1191,16 +1222,19 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 }
 .peca__wa {
   width: 100%;
-  margin-top: auto;
-  padding-top: 0;
+  margin-top: 0;
 }
-.peca__corpo .tamanhos { margin-bottom: 0.9rem; }
+.peca__corpo .tamanhos {
+  margin-top: auto;
+  margin-bottom: 0.9rem;
+  padding-top: 0.85rem;
+}
 .peca__detalhe {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   min-height: 44px;
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -1216,9 +1250,17 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 .peca__detalhe:hover { color: var(--accent); }
 .peca__detalhe:hover span { transform: translateX(4px); }
 
+@media (min-width: 600px) {
+  .peca__corpo { padding: 0.95rem 0.85rem 1.05rem; }
+  .peca__linha { min-height: 3.4rem; }
+  .peca__desc { min-height: 4.4rem; }
+}
+
 @media (min-width: 900px) {
   .colecao { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .peca__corpo { padding: 1.05rem 1rem 1.15rem; }
+  .peca__linha { min-height: 4.5rem; }
+  .peca__desc { min-height: 5.4rem; }
 }
 
 .colecao__rodape {
@@ -1413,6 +1455,7 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 .sec--cartada {
   background: var(--panel);
   color: var(--panel-ink);
+  padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
 }
 .sec--cartada .rotulo,
 .sec--cartada .rotulo .mono,
@@ -1517,11 +1560,11 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 
 /* ---------- footer ---------- */
 .site-footer {
-  padding-block: 2rem 5rem;
+  padding-block: 2rem calc(4.5rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
 }
 @media (min-width: 900px) {
-  .site-footer { padding-block: 2rem 3.5rem; }
+  .site-footer { padding-block: 2rem calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 .site-footer__grade { display: grid; gap: 0.75rem; }
 .site-footer p { margin: 0; }

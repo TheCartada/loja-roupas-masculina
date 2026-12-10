@@ -88,6 +88,7 @@
       var marcado = grupo.querySelector('input[type="radio"]:checked');
       var selecionado = marcado ? marcado.value : '';
 
+      grupo.setAttribute('data-chip-count', String(produto.tamanhos.length));
       grupo.innerHTML = '';
 
       produto.tamanhos.forEach(function (tamanho) {
@@ -227,6 +228,11 @@
     var header = document.querySelector('.site-header');
     var hero = document.getElementById('hero');
     var waFlutuante = document.querySelector('.wa-flutuante');
+    var tabelaMedidas = document.querySelector('#produto .tabela');
+    var historiaTexto = document.querySelector('#historia .historia__texto');
+    var contatoSec = document.getElementById('contato');
+    var cartadaSec = document.getElementById('quero-uma-loja-dessa');
+    var footerEl = document.querySelector('.site-footer');
     var produtoFoto = document.querySelector('.produto__foto');
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
     var cenas = Array.prototype.slice.call(document.querySelectorAll('.cena'));
@@ -266,12 +272,24 @@
         header.classList.toggle('is-scrolled', scrollY > 24);
       }
 
-      // 2. Botão flutuante WhatsApp aparece depois do hero
+      // 2. Botão flutuante WhatsApp aparece depois do hero e cede espaço ao fim da página / tabelas
       if (waFlutuante) {
-        var mostrarWa = hero
+        var passouHero = hero
           ? hero.getBoundingClientRect().bottom < Math.max(120, vh * 0.32)
           : scrollY > 360;
-        waFlutuante.classList.toggle('is-visible', mostrarWa);
+        var noFim =
+          (contatoSec && contatoSec.getBoundingClientRect().top < vh - 16) ||
+          (cartadaSec && cartadaSec.getBoundingClientRect().top < vh - 16) ||
+          (footerEl && footerEl.getBoundingClientRect().top < vh);
+        var cobreTabela = tabelaMedidas && (function () {
+          var tr = tabelaMedidas.getBoundingClientRect();
+          return tr.height > 0 && tr.bottom > vh - 96 && tr.top < vh - 4;
+        })();
+        var cobreHistoria = historiaTexto && (function () {
+          var hr = historiaTexto.getBoundingClientRect();
+          return hr.height > 0 && hr.bottom > vh - 96 && hr.top < vh - 4;
+        })();
+        waFlutuante.classList.toggle('is-visible', Boolean(passouHero && !noFim && !cobreTabela && !cobreHistoria));
       }
 
       // 3. Menu com seção ativa destacada conforme o scroll
