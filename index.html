@@ -27,7 +27,7 @@
         <a href="#contato">Contato</a>
       </nav>
 
-      <a class="btn site-header__wa" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20ver%20a%20cole%C3%A7%C3%A3o.">WhatsApp</a>
+      <a class="btn site-header__wa" data-wa data-msg="Olá! Quero ver a coleção." href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20ver%20a%20cole%C3%A7%C3%A3o.">WhatsApp</a>
     </div>
   </header>
 
@@ -47,7 +47,7 @@
 
           <div class="acoes">
             <a class="btn" href="#colecao">Ver coleção</a>
-            <a class="btn btn--ghost" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20ver%20a%20cole%C3%A7%C3%A3o.">Chamar no WhatsApp</a>
+            <a class="btn btn--ghost" data-wa data-msg="Olá! Quero falar com a loja." href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20loja.">Chamar no WhatsApp</a>
           </div>
         </div>
 
@@ -221,46 +221,69 @@
         </div>
 
         <ol class="colecao">
-          <li class="peca">
+          <li class="peca" id="peca-1">
             <p class="mono peca__num" aria-hidden="true">01</p>
             <div class="peca__info">
-              <h3>[PEÇA 1 — ex.: Camisa social]</h3>
+              <h3>Camisa social</h3>
               <p>[PREENCHER: tecido, cores, detalhe.]</p>
             </div>
             <div class="peca__compra">
               <p class="peca__preco">R$ 299,90</p>
-              <p class="mono peca__tam">P / M / G / GG</p>
+              <div class="peca__tamanho">
+                <label class="mono peca__tam" for="tam-peca-1">Tamanho</label>
+                <select class="tamanho-select" id="tam-peca-1" data-tam>
+                  <option value="">[__]</option>
+                  <option>P</option>
+                  <option>M</option>
+                  <option>G</option>
+                  <option>GG</option>
+                </select>
+              </div>
+              <a class="btn peca__wa" data-wa-produto data-peca="Camisa social" data-tam="tam-peca-1" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20pedir.">Pedir no WhatsApp</a>
             </div>
           </li>
 
-          <li class="peca">
+          <li class="peca" id="peca-2">
             <p class="mono peca__num" aria-hidden="true">02</p>
             <div class="peca__info">
-              <h3>[PEÇA 2 — ex.: Calça chino]</h3>
+              <h3>Calça chino</h3>
               <p>[PREENCHER: tecido, cores, detalhe.]</p>
             </div>
             <div class="peca__compra">
               <p class="peca__preco">R$ 269,90</p>
-              <p class="mono peca__tam">38 a 48</p>
+              <div class="peca__tamanho">
+                <label class="mono peca__tam" for="tam-peca-2">Tamanho</label>
+                <select class="tamanho-select" id="tam-peca-2" data-tam>
+                  <option value="">[__]</option>
+                  <option>38</option>
+                  <option>40</option>
+                  <option>42</option>
+                  <option>44</option>
+                  <option>46</option>
+                  <option>48</option>
+                </select>
+              </div>
+              <a class="btn peca__wa" data-wa-produto data-peca="Calça chino" data-tam="tam-peca-2" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20pedir.">Pedir no WhatsApp</a>
             </div>
           </li>
 
-          <li class="peca">
+          <li class="peca" id="peca-3">
             <p class="mono peca__num" aria-hidden="true">03</p>
             <div class="peca__info">
-              <h3>[PEÇA 3]</h3>
+              <h3>Sobrecamisa</h3>
               <p>[PREENCHER: tecido, cores, detalhe.]</p>
             </div>
             <div class="peca__compra">
               <p class="peca__preco">R$ 399,90</p>
               <p class="mono peca__tam">[TAMANHOS]</p>
+              <a class="btn peca__wa" data-wa-produto data-peca="Sobrecamisa" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20pedir.">Pedir no WhatsApp</a>
             </div>
           </li>
         </ol>
 
         <div class="colecao__rodape">
           <p>[PREENCHER COM DADO REAL: condições de Pix, parcelamento e boleto.]</p>
-          <a class="btn" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20consultar%20a%20cole%C3%A7%C3%A3o.">Consultar a coleção</a>
+          <a class="btn" data-wa data-msg="Olá! Quero consultar a coleção." href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20consultar%20a%20cole%C3%A7%C3%A3o.">Consultar a coleção</a>
         </div>
       </div>
     </section>
@@ -273,7 +296,7 @@
             <span class="sec-num">04 —</span>
             <span class="mono">Produto</span>
           </p>
-          <h2 id="produto-titulo">[PEÇA EM DESTAQUE]</h2>
+          <h2 id="produto-titulo">Camisa de linho bege</h2>
           <p class="sec-apoio">Foto em contexto real, vários ângulos e detalhe de tecido.</p>
         </div>
 
@@ -317,8 +340,19 @@
 
             <p class="produto__nota">Confira a tabela antes de pedir. Em dúvida, chame no WhatsApp.</p>
 
+            <div class="produto__tamanho">
+              <label class="mono" for="tam-produto">Tamanho</label>
+              <select class="tamanho-select" id="tam-produto" data-tam>
+                <option value="">[__]</option>
+                <option>P</option>
+                <option>M</option>
+                <option>G</option>
+                <option>GG</option>
+              </select>
+            </div>
+
             <p class="produto__cta">
-              <a class="btn" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20essa%20pe%C3%A7a.">Pedir no WhatsApp</a>
+              <a class="btn" data-wa-produto data-peca="Camisa de linho bege" data-tam="tam-produto" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20pedir.">Pedir no WhatsApp</a>
             </p>
           </div>
         </div>
@@ -355,9 +389,10 @@
           <p class="contato__apoio">[PREENCHER COM DADO REAL: ponto de referência do bairro, em 1 linha.]</p>
 
           <div class="acoes contato__acoes">
-            <a class="btn" href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20loja.">Chamar no WhatsApp</a>
+            <a class="btn btn--lg" data-wa data-msg="Olá! Quero falar com a loja." href="https://wa.me/[PREENCHER COM DADO REAL]?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20loja.">Chamar no WhatsApp</a>
             <a class="btn btn--ghost" href="https://maps.google.com/?q=[PREENCHER COM DADO REAL]" target="_blank" rel="noopener">Abrir no Maps</a>
           </div>
+          <p class="contato__bio">Este site é o link da bio do Instagram: use o endereço no perfil para levar o cliente direto à coleção.</p>
         </div>
 
         <dl class="contato__lista">
