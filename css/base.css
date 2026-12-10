@@ -25,7 +25,7 @@ body {
 main { display: block; }
 img,
 svg { max-width: 100%; }
-img { display: block; }
+img { display: block; height: auto; }
 figure { margin: 0; }
 
 a { color: var(--accent); text-underline-offset: 0.18em; }
@@ -135,12 +135,14 @@ p { max-width: 44rem; }
   justify-self: start;
   display: inline-flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   min-height: 44px;
   padding-block: 0.3rem;
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(1.75rem, 6vw, 2.35rem);
+  font-size: clamp(1.55rem, 7vw, 2.35rem);
   letter-spacing: 0.05em;
   line-height: 1;
   text-transform: uppercase;
@@ -150,15 +152,17 @@ p { max-width: 44rem; }
 .site-nav {
   grid-area: nav;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 0.9rem;
   border-top: 1px solid var(--line);
   min-width: 0;
+  max-width: 100%;
 }
 .site-nav a {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   min-height: 44px;
   color: var(--ink-soft);
   font-family: var(--font-mono);
@@ -171,7 +175,8 @@ p { max-width: 44rem; }
 .site-nav a:hover { color: var(--accent); }
 .site-header__wa {
   grid-area: wa;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   padding-inline: 0.95rem;
 }
 
@@ -188,6 +193,13 @@ p { max-width: 44rem; }
     gap: 1.5rem;
     border-top: 0;
   }
+}
+
+/* Telas estreitas: menu e CTAs do hero respiram sem empurrar a página */
+@media (max-width: 480px) {
+  .site-nav { gap: 0 0.6rem; }
+  .site-nav a { font-size: 0.66rem; letter-spacing: 0.08em; }
+  .hero__acoes .btn { flex: 1 1 10.5rem; }
 }
 
 /* ---------- botões ---------- */
@@ -357,6 +369,7 @@ p { max-width: 44rem; }
 .hero__selo {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   margin: 0 0 1.1rem;
   padding: 0.45rem 0.75rem;
   border: 1px solid rgba(245, 239, 226, 0.55);
@@ -389,7 +402,7 @@ p { max-width: 44rem; }
   max-width: 11ch;
   margin-bottom: clamp(0.9rem, 2vw, 1.3rem);
   color: var(--glass-ink);
-  font-size: clamp(3rem, 12.5vw, 7.2rem);
+  font-size: clamp(2.5rem, 12vw, 7.2rem);
   line-height: 0.94;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -410,6 +423,7 @@ p { max-width: 44rem; }
 
 /* ---------- marquee + faixa de confiança ---------- */
 .marquee {
+  max-width: 100%;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
@@ -577,7 +591,7 @@ p { max-width: 44rem; }
   bottom: clamp(1rem, 5vh, 3rem);
   z-index: 3;
   width: max-content;
-  max-width: min(21rem, calc(100% - 2rem));
+  max-width: min(21rem, calc(100% - 2.5rem));
 }
 .cena__vidro p { max-width: none; margin: 0; }
 .cena__vidro p + p { margin-top: 0.35rem; }
@@ -718,6 +732,7 @@ p { max-width: 44rem; }
 }
 .peca__midia {
   position: relative;
+  min-width: 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--paper-2);
@@ -781,7 +796,6 @@ p { max-width: 44rem; }
   font-weight: 700;
   font-size: 1.25rem;
   line-height: 1.2;
-  white-space: nowrap;
 }
 .peca__desc {
   margin: 0.45rem 0 0;
@@ -905,8 +919,15 @@ p { max-width: 44rem; }
 }
 .produto__info h3 { margin-top: 0; }
 
+/* A tabela rola por dentro, nunca empurra a página */
+.tabela-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .tabela {
   width: 100%;
+  min-width: 0;
   margin: 0.5rem 0 1.25rem;
   border-collapse: collapse;
   font-size: 0.95rem;
@@ -1085,6 +1106,17 @@ p { max-width: 44rem; }
   .site-footer__pesquisa,
   .site-footer__template { text-align: right; }
 }
+
+/* ---------- responsivo 360px: nenhum filho empurra a página ---------- */
+.btn,
+.chips { max-width: 100%; }
+.lookbook__cabeca > *,
+.cena__painel-grade > *,
+.cartada > *,
+.site-footer__grade > *,
+.peca__linha > *,
+.site-header__barra > *,
+.colecao__rodape > * { min-width: 0; }
 
 /* ---------- reveal ao rolar (uma vez, via IntersectionObserver) ---------- */
 /* Sem JS (ou com movimento reduzido) nada fica escondido: o estado inicial
