@@ -1,0 +1,6 @@
+# duplicata do scaffold inicial (não versionar)
+loja-roupas-masculina-starter/
+
+# sistema / logs
+.DS_Store
+*.log
