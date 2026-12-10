@@ -107,6 +107,24 @@ p { max-width: 44rem; }
 }
 .pular:focus { top: 1rem; }
 
+/* ---------- selo de demonstração ---------- */
+.demo-selo {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-soft);
+}
+.demo-selo span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 /* ---------- header ---------- */
 .site-header {
   position: sticky;
@@ -759,6 +777,43 @@ p { max-width: 44rem; }
   }
 }
 
+/* ---------- convite CARTADA ---------- */
+.sec--cartada {
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+.sec--cartada .rotulo,
+.sec--cartada .rotulo .mono,
+.sec--cartada .sec-num { color: var(--panel-ink); }
+.sec--cartada .rotulo { opacity: 0.7; }
+.cartada {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+.cartada h2 {
+  max-width: 22ch;
+  color: var(--panel-ink);
+}
+.cartada__texto {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--panel-ink);
+  opacity: 0.84;
+}
+.cartada__nota {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--panel-ink);
+  font-size: 0.92rem;
+  opacity: 0.62;
+}
+.sec--cartada .btn:hover {
+  border-color: var(--panel-ink);
+  background: var(--panel-ink);
+  color: var(--panel);
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   padding-block: 2rem 3rem;
@@ -767,7 +822,8 @@ p { max-width: 44rem; }
 .site-footer__grade { display: grid; gap: 0.75rem; }
 .site-footer p { margin: 0; }
 .site-footer__credito,
-.site-footer__pesquisa { color: var(--ink-soft); font-size: 0.9rem; }
+.site-footer__pesquisa,
+.site-footer__template { color: var(--ink-soft); font-size: 0.9rem; }
 .site-footer__pesquisa a {
   display: inline-flex;
   align-items: center;
@@ -782,7 +838,8 @@ p { max-width: 44rem; }
     gap: 1.5rem;
   }
   .site-footer__credito { text-align: center; }
-  .site-footer__pesquisa { text-align: right; }
+  .site-footer__pesquisa,
+  .site-footer__template { text-align: right; }
 }
 
 /* ---------- movimento reduzido ---------- */

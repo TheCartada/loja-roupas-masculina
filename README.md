@@ -28,9 +28,10 @@ python3 -m http.server 8000
 │   └── base.css       # reset, tipografia base, botões, layout
 ├── docs/
 │   └── pesquisa-estilos.html
-├── index.html         # hero, lookbook, coleção, produto, história, contato
+├── index.html         # hero, lookbook, coleção, produto, história, contato, convite CARTADA
 └── js/
-    └── main.js        # só o essencial, respeita reduced-motion
+    ├── demo-data.js   # dados fictícios da loja (fonte única) — trocar aqui
+    └── main.js        # hidrata os seeds, monta links de WhatsApp, reduced-motion
 ```
 
 ## Placeholders e lookbook
@@ -40,18 +41,30 @@ Enquanto os arquivos não existem, o CSS mostra um bloco com a cor do token, o f
 
 O lookbook usa só CSS (`position: sticky`) no desktop. No celular, no toque e com `prefers-reduced-motion: reduce`, ele vira imagem → texto, sem pin.
 
-## Preencher antes de publicar
+## Dados da demonstração (seeds)
 
-Tudo marcado com `[PREENCHER COM DADO REAL]` em `index.html`:
+Esta é uma **loja demonstração** para portfólio: os dados são fictícios e ficam concentrados em `js/demo-data.js` (fonte única). O `index.html` repete os mesmos valores como fallback para funcionar sem JavaScript; com JS, a página se atualiza a partir do arquivo.
 
-- nome da loja, bairro/cidade
-- WhatsApp + mensagem pré-preenchida
-- endereço, horários
-- tamanhos e tabela de medidas em cm
-- preços: valores de referência (faixa Cattan/Polo), confirmar com a loja
-- fotos reais (modelo em contexto real, vários ângulos, detalhe de tecido)
+- Loja: **Alameda — Roupas Masculinas**
+- Frase: **Vestir bem, sem complicar.**
+- Bairro/cidade: **Manaíra, João Pessoa — PB**
+- Endereço: **Rua das Acácias, 123 — Manaíra**
+- Referência: **perto da praça principal do bairro**
+- Horários: **seg a sex 9h às 19h, sáb 9h às 14h**
+- Instagram: **@alameda.demo**
+- Pagamento: **Pix, parcelamento em até 3x sem juros e boleto**
+- Produtos: Camisa social (R$ 299,90), Calça chino (R$ 269,90), Sobrecamisa (R$ 399,90) e Camisa de linho bege (R$ 329,90)
+- Medidas (peito/comprimento): P 104/68, M 108/70, G 112/72, GG 116/74
 
-Não inventar avaliação ou depoimento. Os preços atuais são referências de mercado, não cotações oficiais.
+### Trocar pelos dados de uma loja real
+
+1. Edite `js/demo-data.js`: nome, contato, pagamento, produtos, tamanhos, medidas, cenas e história. Com JS ligado, a página se atualiza sozinha.
+2. Atualize o mesmo texto no `index.html` se quiser consistência também sem JavaScript — cada campo tem `data-demo="..."` indicando a origem.
+3. Troque `LOJA_WHATSAPP` em `js/demo-data.js` pelo número real da loja (só dígitos, com DDD). **Não existe número real neste repositório.**
+4. Troque as 5 fotos em `assets/` e revise os `alt` se o cenário mudar.
+5. Antes de publicar uma loja real, remova o selo **“Loja demonstração — dados fictícios”** e o aviso do rodapé.
+
+Não inventar avaliações, depoimentos, prêmios ou número de clientes.
 
 ## Migrar para React depois
 
