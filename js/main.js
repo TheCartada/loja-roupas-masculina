@@ -33,11 +33,54 @@
     return null;
   }
 
+  function whatsappValido() {
+    return /^\d{10,15}$/.test(String(whatsapp || '').trim());
+  }
+
   function montarLinkWhatsApp(mensagem) {
+    if (!whatsappValido()) return '#contato';
     var texto = encodeURIComponent(mensagem)
       .replace(/%5B/g, '[')
       .replace(/%5D/g, ']');
-    return 'https://wa.me/' + whatsapp + '?text=' + texto;
+    return 'https://wa.me/' + String(whatsapp).trim() + '?text=' + texto;
+  }
+
+  /* ---------- modo demonstração: sem número real, o botão mostra a mensagem ---------- */
+  var dialogDemo = document.getElementById('demo-dialog');
+  var dialogMensagem = dialogDemo ? dialogDemo.querySelector('[data-mensagem-demo]') : null;
+  var botaoOrigemDialog = null;
+
+  function abrirDialogDemo(origem, mensagem) {
+    if (!dialogDemo || !dialogMensagem) return;
+    botaoOrigemDialog = origem;
+    dialogMensagem.textContent = mensagem;
+    if (typeof dialogDemo.showModal === 'function') {
+      if (!dialogDemo.open) dialogDemo.showModal();
+    } else {
+      dialogDemo.setAttribute('open', '');
+    }
+  }
+
+  if (dialogDemo) {
+    var fecharDialogDemo = function () {
+      if (typeof dialogDemo.close === 'function' && dialogDemo.open) {
+        dialogDemo.close();
+      } else {
+        dialogDemo.removeAttribute('open');
+      }
+      if (botaoOrigemDialog) botaoOrigemDialog.focus();
+      botaoOrigemDialog = null;
+    };
+    dialogDemo.querySelectorAll('[data-fechar-dialog]').forEach(function (botao) {
+      botao.addEventListener('click', fecharDialogDemo);
+    });
+    dialogDemo.addEventListener('close', function () {
+      if (botaoOrigemDialog) botaoOrigemDialog.focus();
+      botaoOrigemDialog = null;
+    });
+    dialogDemo.addEventListener('click', function (evento) {
+      if (evento.target === dialogDemo) fecharDialogDemo();
+    });
   }
 
   function mensagemPedido(peca, tamanho) {
@@ -163,10 +206,38 @@
     link.classList.add('is-atualizado');
   }
 
+  function avisoDoBotao(link) {
+    var raiz = link.closest('.peca, .produto__info');
+    return raiz ? raiz.querySelector('.tamanho__aviso') : null;
+  }
+
   function aplicarLinksWhatsApp() {
     document.querySelectorAll('[data-wa]').forEach(function (link) {
       var msg = link.getAttribute('data-msg') || 'Olá! Quero falar com a loja.';
       link.href = montarLinkWhatsApp(msg);
+      link.addEventListener('click', function (evento) {
+        if (whatsappValido()) return;
+        evento.preventDefault();
+        abrirDialogDemo(link, msg);
+      });
+    });
+
+    // A camisa em destaque tem dois seletores (cartão e seção Produto): um marcado marca o outro.
+    ['tam-produto-card', 'tam-produto'].forEach(function (grupoNome) {
+      document.querySelectorAll('input[name="' + grupoNome + '"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          var outroGrupo = grupoNome === 'tam-produto-card' ? 'tam-produto' : 'tam-produto-card';
+          var outro = document.querySelector(
+            'input[name="' + outroGrupo + '"][value="' + input.value + '"]'
+          );
+          if (outro) outro.checked = true;
+          document
+            .querySelectorAll('[data-wa-produto][data-tam-grupo="' + outroGrupo + '"]')
+            .forEach(function (outroLink) {
+              outroLink.dispatchEvent(new Event('atualizar-tamanho'));
+            });
+        });
+      });
     });
 
     document.querySelectorAll('[data-wa-produto]').forEach(function (link) {
@@ -175,11 +246,45 @@
       var grupoNome = link.getAttribute('data-tam-grupo');
       var selectId = link.getAttribute('data-tam');
       var select = selectId ? document.getElementById(selectId) : null;
+      var aviso = avisoDoBotao(link);
 
       function atualizar(foiInteracao) {
-        link.href = montarLinkWhatsApp(mensagemPedido(peca, tamanhoEscolhido(link)));
+        var tamanho = tamanhoEscolhido(link);
+        link.href = montarLinkWhatsApp(mensagemPedido(peca, tamanho));
+        if (tamanho) {
+          link.removeAttribute('aria-disabled');
+          link.textContent = 'Pedir no WhatsApp';
+          if (aviso) {
+            aviso.textContent = '';
+            aviso.hidden = true;
+          }
+        } else {
+          link.setAttribute('aria-disabled', 'true');
+          link.textContent = 'Escolha um tamanho';
+        }
         if (foiInteracao) sinalizarBotaoAtualizado(link);
       }
+
+      link.addEventListener('atualizar-tamanho', function () { atualizar(false); });
+
+      link.addEventListener('click', function (evento) {
+        if (!tamanhoEscolhido(link)) {
+          evento.preventDefault();
+          if (aviso) {
+            aviso.textContent = 'Escolha um tamanho para continuar.';
+            aviso.hidden = false;
+          }
+          var primeiro = grupoNome
+            ? document.querySelector('input[name="' + grupoNome + '"]')
+            : null;
+          if (primeiro) primeiro.focus();
+          return;
+        }
+        if (!whatsappValido()) {
+          evento.preventDefault();
+          abrirDialogDemo(link, mensagemPedido(peca, tamanhoEscolhido(link)));
+        }
+      });
 
       atualizar(false);
       if (select) {
@@ -240,6 +345,10 @@
     var cenaNomeEl = document.querySelector('[data-cena-nome]');
     var cenaLinks = Array.prototype.slice.call(document.querySelectorAll('[data-cena-link]'));
     var capituloEl = document.querySelector('.capitulo');
+    var hudEl = document.querySelector('.capitulo__hud');
+    var botoesProduto = Array.prototype.slice.call(
+      document.querySelectorAll('.peca__wa, .produto__cta')
+    );
 
     var secoesNav = navLinks.map(function (link) {
       var id = link.getAttribute('href').slice(1);
@@ -289,7 +398,13 @@
           var hr = historiaTexto.getBoundingClientRect();
           return hr.height > 0 && hr.bottom > vh - 96 && hr.top < vh - 4;
         })();
-        waFlutuante.classList.toggle('is-visible', Boolean(passouHero && !noFim && !cobreTabela && !cobreHistoria));
+        var cobreBotaoProduto = botoesProduto.some(function (el) {
+            var r = el.getBoundingClientRect();
+            return r.height > 0 && r.bottom > vh - 120 && r.top < vh - 4;
+          });
+        waFlutuante.classList.toggle('is-visible', Boolean(
+          passouHero && !noFim && !cobreTabela && !cobreHistoria && !cobreBotaoProduto
+        ));
       }
 
       // 3. Menu com seção ativa destacada conforme o scroll
@@ -347,6 +462,12 @@
         var capTotal = Math.max(1, capRect.height - vh);
         var capP = limitar(-capRect.top / capTotal, 0, 1);
         root.style.setProperty('--capitulo-p', (0.12 + capP * 0.88).toFixed(3));
+
+        // O painel preso não pode vazar sobre a Coleção quando o capítulo acaba.
+        if (hudEl) {
+          var headerHAtual = header ? header.offsetHeight : 80;
+          hudEl.classList.toggle('capitulo__hud--oculto', capRect.bottom <= headerHAtual + 8);
+        }
       }
 
       // 5. Fallback em JS quando CSS scroll-timeline não é suportado
@@ -387,6 +508,9 @@
 
     // Scroll suave nos âncoras com foco acessível no destino
     document.querySelectorAll('a[href^="#"]').forEach(function (ancora) {
+      // Botões de WhatsApp no modo demonstração têm href "#contato" provisório;
+      // quem manda neles é o diálogo de demonstração, não a rolagem suave.
+      if (ancora.hasAttribute('data-wa') || ancora.hasAttribute('data-wa-produto')) return;
       var hash = ancora.getAttribute('href');
       if (!hash || hash.length < 2) return;
       ancora.addEventListener('click', function (evento) {

@@ -6,7 +6,17 @@
   <meta name="color-scheme" content="light dark" />
   <title>Alameda — Roupas Masculinas · Manaíra, João Pessoa — PB</title>
   <meta name="description" content="Alameda — Roupas Masculinas — roupas masculinas em Manaíra, João Pessoa — PB. Coleção, medidas em cm, Pix, parcelamento em até 3x sem juros e boleto. Chama no WhatsApp." />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#f2f2eb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Alameda — Roupas Masculinas · Manaíra, João Pessoa — PB" />
+  <meta property="og:description" content="Loja demonstração de roupas masculinas: catálogo com foto, preço e tamanhos, pedido direto no WhatsApp. Dados fictícios." />
+  <meta property="og:url" content="https://thecartada.github.io/loja-roupas-masculina/" />
+  <meta property="og:image" content="https://thecartada.github.io/loja-roupas-masculina/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -40,6 +50,8 @@
           <img
             class="hero__img"
             src="assets/hero.jpg"
+            srcset="assets/hero-640.webp 640w, assets/hero-1024.webp 1024w, assets/hero-1600.webp 1600w, assets/hero-2400.webp 2400w"
+            sizes="(max-width: 900px) 100vw, 1440px"
             alt="Modelo de camisa de linho bege e calça marrom em frente à loja, no fim da tarde."
             width="1500"
             height="1000"
@@ -75,16 +87,9 @@
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__trilha">
-        <span class="marquee__grupo">FRETE PARA TODO O BRASIL • PIX • PARCELAMENTO EM ATÉ 3X • PEÇA NO WHATSAPP • FRETE PARA TODO O BRASIL • PIX • PARCELAMENTO EM ATÉ 3X • PEÇA NO WHATSAPP • FRETE PARA TODO O BRASIL • PIX • PARCELAMENTO EM ATÉ 3X • PEÇA NO WHATSAPP • </span>
-        <span class="marquee__grupo">FRETE PARA TODO O BRASIL • PIX • PARCELAMENTO EM ATÉ 3X • PEÇA NO WHATSAPP • FRETE PARA TODO O BRASIL • PIX • PARCELAMENTO EM ATÉ 3X • PEÇA NO WHATSAPP • FRETE PARA TODO O BRASIL • PIX • PARCELAMENTO EM ATÉ 3X • PEÇA NO WHATSAPP • </span>
-      </div>
-    </div>
-
     <section class="confianca" aria-label="Compra e entrega">
       <ul class="wrap confianca__lista">
-        <li><span class="confianca__num" aria-hidden="true">01</span> Enviamos para todo o Brasil</li>
+        <li><span class="confianca__num" aria-hidden="true">01</span> <span data-demo="entrega">Enviamos para todo o Brasil</span></li>
         <li><span class="confianca__num" aria-hidden="true">02</span> Pix, boleto ou em até 3x sem juros</li>
         <li><span class="confianca__num" aria-hidden="true">03</span> Pedido direto no WhatsApp</li>
       </ul>
@@ -133,6 +138,8 @@
                 <div class="foto__quadro">
                   <img
                     src="assets/lookbook-1.jpg"
+                    srcset="assets/lookbook-1-640.webp 640w, assets/lookbook-1-1024.webp 1024w, assets/lookbook-1-1600.webp 1600w"
+                    sizes="(max-width: 900px) 100vw, 100vw"
                     alt="Modelo chegando à loja com uma sacola de papel, em uma rua tranquila."
                     width="1200"
                     height="1500"
@@ -173,6 +180,8 @@
                 <div class="foto__quadro">
                   <img
                     src="assets/lookbook-2.jpg"
+                    srcset="assets/lookbook-2-640.webp 640w, assets/lookbook-2-1024.webp 1024w, assets/lookbook-2-1600.webp 1600w"
+                    sizes="(max-width: 900px) 100vw, 100vw"
                     alt="Modelo provando uma sobrecamisa marrom em frente ao espelho dentro da loja."
                     width="1200"
                     height="1500"
@@ -213,6 +222,8 @@
                 <div class="foto__quadro">
                   <img
                     src="assets/lookbook-3.jpg"
+                    srcset="assets/lookbook-3-640.webp 640w, assets/lookbook-3-1024.webp 1024w, assets/lookbook-3-1600.webp 1600w"
+                    sizes="(max-width: 900px) 100vw, 100vw"
                     alt="Modelo saindo da loja com o look final: camisa bege, calça marrom e sapatos de couro."
                     width="1200"
                     height="1500"
@@ -261,11 +272,13 @@
         </div>
 
         <ol class="colecao">
-          <li class="peca" id="peca-1" data-reveal style="--stagger:0">
+          <li class="peca peca--sapato" id="peca-1" data-reveal style="--stagger:0">
             <figure class="peca__midia">
               <img
                 src="assets/lookbook-3.jpg"
-                alt="Modelo saindo da loja com camisa bege, calça marrom e sapatos de couro."
+                srcset="assets/lookbook-3-640.webp 640w, assets/lookbook-3-1024.webp 1024w, assets/lookbook-3-1600.webp 1600w"
+                sizes="(max-width: 900px) 100vw, 50vw"
+                alt="Sapatos de couro marrom nos pés do modelo, com a barra da calça marrom acima."
                 width="1200"
                 height="1500"
                 loading="lazy"
@@ -275,20 +288,23 @@
             </figure>
             <div class="peca__corpo">
               <div class="peca__linha">
-                <h3 data-demo="produtos.0.nome">Camisa social</h3>
-                <p class="peca__preco" data-demo="produtos.0.preco">R$ 299,90</p>
+                <h3 data-demo="produtos.0.nome">Sapato de couro marrom</h3>
+                <p class="peca__preco" data-demo="produtos.0.preco">R$ 349,90</p>
               </div>
-              <p class="peca__desc" data-demo="produtos.0.descricao">Linho bege, corte reto e botões discretos — resolve do escritório ao jantar.</p>
+              <p class="peca__desc" data-demo="produtos.0.descricao">Couro marrom, bico redondo e sola baixa — fecha o look do trabalho ao jantar.</p>
               <fieldset class="tamanhos">
                 <legend>Tamanho</legend>
-                <div class="chips" data-chips="peca-1" data-chip-count="4">
-                  <label class="chip"><input type="radio" name="tam-peca-1" value="P" /><span>P</span></label>
-                  <label class="chip"><input type="radio" name="tam-peca-1" value="M" /><span>M</span></label>
-                  <label class="chip"><input type="radio" name="tam-peca-1" value="G" /><span>G</span></label>
-                  <label class="chip"><input type="radio" name="tam-peca-1" value="GG" /><span>GG</span></label>
+                <div class="chips" data-chips="peca-1" data-chip-count="6">
+                  <label class="chip"><input type="radio" name="tam-peca-1" value="38" /><span>38</span></label>
+                  <label class="chip"><input type="radio" name="tam-peca-1" value="39" /><span>39</span></label>
+                  <label class="chip"><input type="radio" name="tam-peca-1" value="40" /><span>40</span></label>
+                  <label class="chip"><input type="radio" name="tam-peca-1" value="41" /><span>41</span></label>
+                  <label class="chip"><input type="radio" name="tam-peca-1" value="42" /><span>42</span></label>
+                  <label class="chip"><input type="radio" name="tam-peca-1" value="43" /><span>43</span></label>
                 </div>
+                <p class="tamanho__aviso" role="status" hidden></p>
               </fieldset>
-              <a class="btn peca__wa" data-wa-produto data-produto="peca-1" data-peca="Camisa social" data-tam-grupo="tam-peca-1" href="https://wa.me/">Pedir no WhatsApp</a>
+              <a class="btn peca__wa" data-wa-produto data-produto="peca-1" data-peca="Sapato de couro marrom" data-tam-grupo="tam-peca-1" href="https://wa.me/" aria-disabled="true">Escolha um tamanho</a>
             </div>
           </li>
 
@@ -320,8 +336,9 @@
                   <label class="chip"><input type="radio" name="tam-peca-2" value="46" /><span>46</span></label>
                   <label class="chip"><input type="radio" name="tam-peca-2" value="48" /><span>48</span></label>
                 </div>
+                <p class="tamanho__aviso" role="status" hidden></p>
               </fieldset>
-              <a class="btn peca__wa" data-wa-produto data-produto="peca-2" data-peca="Calça chino" data-tam-grupo="tam-peca-2" href="https://wa.me/">Pedir no WhatsApp</a>
+              <a class="btn peca__wa" data-wa-produto data-produto="peca-2" data-peca="Calça chino" data-tam-grupo="tam-peca-2" href="https://wa.me/" aria-disabled="true">Escolha um tamanho</a>
             </div>
           </li>
 
@@ -351,8 +368,9 @@
                   <label class="chip"><input type="radio" name="tam-peca-3" value="G" /><span>G</span></label>
                   <label class="chip"><input type="radio" name="tam-peca-3" value="GG" /><span>GG</span></label>
                 </div>
+                <p class="tamanho__aviso" role="status" hidden></p>
               </fieldset>
-              <a class="btn peca__wa" data-wa-produto data-produto="peca-3" data-peca="Sobrecamisa" data-tam-grupo="tam-peca-3" href="https://wa.me/">Pedir no WhatsApp</a>
+              <a class="btn peca__wa" data-wa-produto data-produto="peca-3" data-peca="Sobrecamisa" data-tam-grupo="tam-peca-3" href="https://wa.me/" aria-disabled="true">Escolha um tamanho</a>
             </div>
           </li>
 
@@ -384,8 +402,9 @@
                   <label class="chip"><input type="radio" name="tam-produto-card" value="G" /><span>G</span></label>
                   <label class="chip"><input type="radio" name="tam-produto-card" value="GG" /><span>GG</span></label>
                 </div>
+                <p class="tamanho__aviso" role="status" hidden></p>
               </fieldset>
-              <a class="btn peca__wa" data-wa-produto data-produto="produto" data-peca="Camisa de linho bege" data-tam-grupo="tam-produto-card" href="https://wa.me/">Pedir no WhatsApp</a>
+              <a class="btn peca__wa" data-wa-produto data-produto="produto" data-peca="Camisa de linho bege" data-tam-grupo="tam-produto-card" href="https://wa.me/" aria-disabled="true">Escolha um tamanho</a>
             </div>
           </li>
         </ol>
@@ -424,7 +443,7 @@
               </div>
               <span class="foto__rotulo" aria-hidden="true">assets/produto-1.jpg</span>
             </div>
-            <figcaption class="foto__legenda">Frente — vários ângulos + detalhe de tecido</figcaption>
+            <figcaption class="foto__legenda">Camisa de linho bege dobrada, com detalhe do colarinho</figcaption>
           </figure>
 
           <div class="produto__info" data-reveal>
@@ -461,10 +480,11 @@
                 <label class="chip"><input type="radio" name="tam-produto" value="G" /><span>G</span></label>
                 <label class="chip"><input type="radio" name="tam-produto" value="GG" /><span>GG</span></label>
               </div>
+              <p class="tamanho__aviso" role="status" hidden></p>
             </fieldset>
 
             <p class="produto__cta">
-              <a class="btn" data-wa-produto data-produto="produto" data-peca="Camisa de linho bege" data-tam-grupo="tam-produto" href="https://wa.me/">Pedir no WhatsApp</a>
+              <a class="btn" data-wa-produto data-produto="produto" data-peca="Camisa de linho bege" data-tam-grupo="tam-produto" href="https://wa.me/" aria-disabled="true">Escolha um tamanho</a>
             </p>
           </div>
         </div>
@@ -504,7 +524,6 @@
             <a class="btn btn--lg" data-wa data-msg="Olá! Quero falar com a loja." href="https://wa.me/">Chamar no WhatsApp</a>
             <a class="btn btn--ghost" href="https://maps.google.com/?q=Rua%20das%20Ac%C3%A1cias%2C%20123%20%E2%80%94%20Mana%C3%ADra%2C%20Jo%C3%A3o%20Pessoa%20%E2%80%94%20PB" data-demo-href="maps" target="_blank" rel="noopener">Abrir no Maps</a>
           </div>
-          <p class="contato__bio">Este site é o link da bio do Instagram: use o endereço no perfil para levar o cliente direto à coleção.</p>
         </div>
 
         <dl class="contato__lista">
@@ -540,7 +559,7 @@
         </p>
         <h2 id="cartada-titulo">Quer uma loja dessa no seu Instagram?</h2>
         <p class="cartada__texto">A CARTADA monta a sua loja com link na bio, catálogo, pedido direto no WhatsApp e automação no Instagram.</p>
-        <a class="btn btn--lg btn--cartada" href="https://www.thecartada.com.br/#contato" target="_blank" rel="noopener">Quero uma loja dessa <span class="btn__seta" aria-hidden="true">→</span></a>
+        <a class="btn btn--lg btn--cartada" href="https://www.thecartada.com.br/#contato" target="_blank" rel="noopener noreferrer">Quero uma loja assim</a>
         <p class="cartada__nota">Você fala com a CARTADA e a gente adapta este template para a sua loja.</p>
       </div>
     </section>
@@ -560,6 +579,18 @@
       <p class="site-footer__template">Template demonstração da CARTADA — troque os dados pelos da sua loja.</p>
     </div>
   </footer>
+
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-titulo">
+    <div class="demo-dialog__conteudo">
+      <h2 id="demo-dialog-titulo">Esta é uma loja demonstração</h2>
+      <p>Na loja real, este botão abre o WhatsApp da loja já com esta mensagem:</p>
+      <pre class="demo-dialog__mensagem" data-mensagem-demo></pre>
+      <div class="demo-dialog__acoes">
+        <a class="btn" href="https://www.thecartada.com.br/#contato" target="_blank" rel="noopener noreferrer">Quero uma loja assim</a>
+        <button class="btn btn--ghost" type="button" data-fechar-dialog>Fechar</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="js/demo-data.js"></script>
   <script src="js/main.js"></script>

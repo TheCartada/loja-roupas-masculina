@@ -612,32 +612,7 @@ p { max-width: 44rem; }
 .sec--hero .btn:focus-visible,
 .hero__scroll:focus-visible { outline-color: var(--glass-ink); }
 
-/* ---------- marquee + faixa de confiança ---------- */
-.marquee {
-  max-width: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--panel-ink);
-}
-.marquee__trilha {
-  display: flex;
-  width: max-content;
-  animation: marquee-rolar 26s linear infinite;
-}
-.marquee__grupo {
-  flex: 0 0 auto;
-  padding: 0.75rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-@keyframes marquee-rolar {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
+/* ---------- faixa de confiança ---------- */
 .confianca {
   border-bottom: 1px solid var(--line);
   background: var(--paper);
@@ -863,6 +838,7 @@ p { max-width: 44rem; }
  * O padrão (celular, toque e movimento reduzido) é imagem → texto, sem pin.
  */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .capitulo { overflow: clip; }
   .capitulo__hud {
     display: block;
     position: sticky;
@@ -872,6 +848,7 @@ p { max-width: 44rem; }
     overflow: visible;
     pointer-events: none;
   }
+  .capitulo__hud--oculto { display: none !important; }
   .capitulo__hud-wrap {
     display: flex;
     justify-content: flex-end;
@@ -955,9 +932,9 @@ p { max-width: 44rem; }
   }
   .cena__palco {
     position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    height: calc(100svh - var(--header-h));
     overflow: hidden;
   }
   .cena__midia {
@@ -991,7 +968,7 @@ p { max-width: 44rem; }
   }
   .cena__foto .foto__legenda {
     position: absolute;
-    top: calc(var(--header-h) + 1.25rem);
+    top: 1.25rem;
     right: auto;
     bottom: auto;
     left: clamp(1rem, 4vw, 3rem);
@@ -1077,6 +1054,14 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 .peca:hover .peca__midia img,
 .peca:focus-within .peca__midia img { transform: scale(1.03); }
 .peca__midia--sem-imagem img { opacity: 0; }
+/* Sapato: mesma foto do lookbook, enquadrada nos pés do modelo */
+.peca--sapato .peca__midia img {
+  object-position: 50% 88%;
+  transform-origin: 50% 88%;
+  transform: scale(2.4);
+}
+.peca--sapato:hover .peca__midia img,
+.peca--sapato:focus-within .peca__midia img { transform: scale(2.47); }
 .peca__num {
   position: absolute;
   left: 0.55rem;
@@ -1224,6 +1209,13 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
   width: 100%;
   margin-top: 0;
 }
+.tamanho__aviso {
+  margin: 0.55rem 0 0;
+  color: var(--accent);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.btn[aria-disabled="true"] { cursor: pointer; }
 .peca__corpo .tamanhos {
   margin-top: auto;
   margin-bottom: 0.9rem;
@@ -1410,11 +1402,6 @@ html.js-reveal .cena__painel.is-visible .cena__texto .link-seta { opacity: 1; tr
 .contato__intro,
 .contato__lista { min-width: 0; }
 .contato__apoio { color: var(--ink-soft); }
-.contato__bio {
-  margin: 0.75rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
 .contato__acoes { margin-top: 1.5rem; }
 
 .contato__lista {
@@ -1660,6 +1647,40 @@ html.js-reveal .tabela.is-visible tbody tr {
   transition-delay: calc(var(--row, 0) * 75ms), calc(var(--row, 0) * 75ms);
 }
 
+/* ---------- diálogo de demonstração (sem número de WhatsApp) ---------- */
+.demo-dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: 32rem;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.demo-dialog::backdrop { background: rgba(24, 17, 12, 0.55); }
+.demo-dialog__conteudo { padding: clamp(1.25rem, 4vw, 2rem); }
+.demo-dialog__conteudo h2 { margin: 0 0 0.6rem; font-size: 1.6rem; }
+.demo-dialog__conteudo p { margin: 0 0 1rem; color: var(--ink-soft); }
+.demo-dialog__mensagem {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.demo-dialog__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.demo-dialog button.btn { font: inherit; cursor: pointer; }
+
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1675,7 +1696,6 @@ html.js-reveal .tabela.is-visible tbody tr {
   .peca__midia img { transition: none; }
   .hero__img,
   .hero__parallax,
-  .marquee__trilha,
   .palavra,
   .hero__selo,
   .hero__rotulo,
@@ -1727,4 +1747,5 @@ html.js-reveal .tabela.is-visible tbody tr {
   .chip:active span,
   .peca__detalhe:hover span,
   .btn--cartada:hover .btn__seta { transform: none !important; }
+  .peca--sapato .peca__midia img { transform: scale(2.4) !important; }
 }
