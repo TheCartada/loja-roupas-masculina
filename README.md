@@ -53,7 +53,8 @@ Esta é uma **loja demonstração** para portfólio: os dados são fictícios e 
 - Horários: **seg a sex 9h às 19h, sáb 9h às 14h**
 - Instagram: **@alameda.demo**
 - Pagamento: **Pix, parcelamento em até 3x sem juros e boleto**
-- Produtos: Camisa social (R$ 299,90), Calça chino (R$ 269,90), Sobrecamisa (R$ 399,90) e Camisa de linho bege (R$ 329,90)
+- Entrega: **Enviamos para todo o Brasil**
+- Produtos: Sapato de couro marrom (R$ 349,90), Calça chino (R$ 269,90), Sobrecamisa (R$ 399,90) e Camisa de linho bege (R$ 329,90)
 - Medidas (peito/comprimento): P 104/68, M 108/70, G 112/72, GG 116/74
 
 ### Trocar pelos dados de uma loja real

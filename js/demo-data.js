@@ -8,7 +8,7 @@
    WhatsApp da loja — NÃO é um número real.
    Trocar pelo número real da loja: só dígitos, com DDD (ex.: 5583999999999).
    -------------------------------------------------------------- */
-var LOJA_WHATSAPP = '[PREENCHER: WhatsApp real da loja, só dígitos com DDD]'; // trocar pelo número real da loja
+var LOJA_WHATSAPP = ''; // número real da loja aqui: só dígitos, com DDD (ex.: 5583999999999)
 
 var LOJA_DEMO = {
   nome: 'Alameda — Roupas Masculinas',
@@ -22,6 +22,7 @@ var LOJA_DEMO = {
   referencia: 'Perto da praça principal do bairro — entra, prova e sai.',
   horarios: 'seg a sex 9h às 19h, sáb 9h às 14h',
   instagram: '@alameda.demo',
+  entrega: 'Enviamos para todo o Brasil',
   pagamento: 'Pix, parcelamento em até 3x sem juros e boleto',
 
   historia: [
@@ -53,10 +54,10 @@ var LOJA_DEMO = {
   produtos: [
     {
       id: 'peca-1',
-      nome: 'Camisa social',
-      preco: 'R$ 299,90',
-      tamanhos: ['P', 'M', 'G', 'GG'],
-      descricao: 'Linho bege, corte reto e botões discretos — resolve do escritório ao jantar.'
+      nome: 'Sapato de couro marrom',
+      preco: 'R$ 349,90',
+      tamanhos: ['38', '39', '40', '41', '42', '43'],
+      descricao: 'Couro marrom, bico redondo e sola baixa — fecha o look do trabalho ao jantar.'
     },
     {
       id: 'peca-2',
